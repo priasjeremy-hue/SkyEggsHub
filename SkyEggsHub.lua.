@@ -1,0 +1,47 @@
+-- SKY EGGS HUB V1.0
+-- Menu de demostracion
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SkyEggsHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(260, 260)
+frame.Position = UDim2.new(0.5, -130, 0.5, -130)
+frame.BackgroundColor3 = Color3.fromRGB(25, 15, 40)
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 45)
+title.Text = "SKY EGGS HUB"
+title.TextColor3 = Color3.fromRGB(200, 120, 255)
+title.BackgroundTransparency = 1
+title.Parent = frame
+
+local names = {
+    "Auto Hatch",
+    "Auto Farm",
+    "Rare Pets",
+    "AFK Farm"
+}
+
+for i, name in ipairs(names) do
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(0.9, 0, 0, 35)
+    button.Position = UDim2.new(0.05, 0, 0, 50 + i * 43)
+    button.Text = name .. " [OFF]"
+    button.BackgroundColor3 = Color3.fromRGB(75, 35, 110)
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Parent = frame
+
+    local active = false
+
+    button.MouseButton1Click:Connect(function()
+        active = not active
+        button.Text = name .. (active and " [ON]" or " [OFF]")
+    end)
+end
